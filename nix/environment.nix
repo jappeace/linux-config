@@ -482,8 +482,9 @@ in
       output <name> resolution <width>x<height> position <x>,<y>
       keyed by this machine's hostname. Those stanzas used to sit at the
       bottom of the sway dotfile, but output names repeat across machines
-      (DP-1 is the beamer on the laptops and a TV on the work machine), so
-      they have to be per host. nixos-rebuild switch, then swaymsg reload.
+      (DP-1 is the beamer on the laptops and a monitor on the work
+      machine), so they have to be per host. nixos-rebuild switch, then
+      swaymsg reload.
 
 # and so I forget the name of wdisplays again hahaha
 # I shall be the most useless software grifter this planet ever saw and shall see.
