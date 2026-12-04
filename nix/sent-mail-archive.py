@@ -81,6 +81,10 @@ def parse_list_entry(entry) -> tuple[list[bytes], str]:
 def find_sent_folder(connection: imaplib.IMAP4_SSL) -> str:
     names = []
     for entry in check(connection.list(), "LIST"):
+        # After each literal imaplib adds the rest of that line, which for
+        # LIST is empty, as an entry of its own.
+        if entry == b"":
+            continue
         flags, name = parse_list_entry(entry)
         names.append(name)
         if b"\\Sent" in flags:
