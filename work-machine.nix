@@ -10,6 +10,7 @@
     ./nix/claude-launcher-sudo.nix
     ./nix/environment.nix
     ./nix/email.nix
+    ./nix/sent-mail-archive.nix
     ./nix/services.nix
     ./nix/sway.nix
     /etc/nixos/cachix.nix
