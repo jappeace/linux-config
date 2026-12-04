@@ -35,10 +35,9 @@ let
 
   # Positions are absolute in a shared coordinate space, so each stanza needs
   # the logical size (resolution divided by scale) of its neighbours to place
-  # itself. Refresh rate is left off deliberately: sway picks the preferred
-  # mode, and pinning a rate that the dump rounds differently (the LG TV that
-  # used to be DP-1 reported 60.000 but advertised 59.934) is a way to end up
-  # with an output that silently refuses to come up.
+  # itself. Refresh rate is left off: sway then takes the fastest mode at the
+  # configured resolution, so a better cable or port gets used without an
+  # edit here.
   #
   # Work machine, taken from a swaymsg -t get_outputs of a hand arranged
   # session, then normalised so the leftmost screen sits at x=0 (the captured
@@ -60,8 +59,7 @@ let
   # 1.5 sizes foot's text as on a 96 dpi screen; 1.25 was still too small.
   # The AOC on DP-1 is the same 32 inch 4K panel, so it gets the same scale.
   # Native 4K caps it at 60 Hz: this link offers 120 Hz only up to 2560x1440,
-  # though the panel does 4K at 160. Sway takes a faster 4K mode by itself
-  # once the cable or port offers one.
+  # though the panel does 4K at 160.
   #
   # Decision: scale the 140 dpi screens rather than set foot's dpi-aware=yes,
   # which sizes text by EDID dpi on every host and would shrink it by a third
