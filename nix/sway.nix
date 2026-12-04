@@ -1,9 +1,9 @@
 # Per machine sway output layout.
 #
 # The motivating problem: output names are not machine unique. DP-1 is the
-# beamer on the laptops and the AOC monitor on the right of the work machine,
-# so a single `output DP-1 ...` line in the shared sway dotfile cannot be
-# right on both. Until now only the laptop layout was written down (the "beamer setup
+# beamer on the laptops and the AOC on the right of the work machine, so a
+# single `output DP-1 ...` line in the shared sway dotfile cannot be right on
+# both. Until now only the laptop layout was written down (the "beamer setup
 # wooo" lines at the bottom of dotfiles/jappie/.config/sway/config), and the
 # work machine's four screens were dragged into place by hand with wdisplays
 # after every boot.
@@ -59,6 +59,9 @@ let
   # up at y=0; HDMI-A-1 hangs centred below it (midpoint 2880 minus half 1360).
   # 1.5 sizes foot's text as on a 96 dpi screen; 1.25 was still too small.
   # The AOC on DP-1 is the same 32 inch 4K panel, so it gets the same scale.
+  # Native 4K caps it at 60 Hz: this link offers 120 Hz only up to 2560x1440,
+  # though the panel does 4K at 160. Sway takes a faster 4K mode by itself
+  # once the cable or port offers one.
   #
   # Decision: scale the 140 dpi screens rather than set foot's dpi-aware=yes,
   # which sizes text by EDID dpi on every host and would shrink it by a third
