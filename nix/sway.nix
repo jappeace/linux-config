@@ -74,7 +74,7 @@ let
     # HDMI-A-1  LG 26LG4000-ZA     below DP-2, centred
     output DP-3 resolution 1600x900 position 0,0
     output DP-2 resolution 3840x2160 scale 1.5 position 1600,0
-    output DP-1 resolution 3840x2160 scale 1.5 position 4160,0
+    output DP-1 resolution 3840x2160 scale 2.0 position 4160,0
     output HDMI-A-1 resolution 1360x768 position 2200,1440
   '';
 
