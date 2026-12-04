@@ -63,20 +63,27 @@ def quote_mailbox(name: str) -> str:
     return f'"{escaped}"'
 
 
+def parse_list_entry(entry) -> tuple[list, str]:
+    """Return the flags and mailbox name of one LIST response entry."""
+    # imaplib returns a name sent as an IMAP literal as (header, name),
+    # where the header ends in "{length}" instead of the name.
+    header = entry[0] if isinstance(entry, tuple) else entry
+    match = LIST_LINE.match(header)
+    if match is None:
+        raise SystemExit(f"unexpected LIST line: {entry!r}")
+    if isinstance(entry, tuple):
+        name = entry[1].decode("utf-8")
+    else:
+        name = match.group("name").decode("utf-8")
+    return match.group("flags").split(), name
+
+
 def find_sent_folder(connection: imaplib.IMAP4_SSL) -> str:
-    listing = check(connection.list(), "LIST")
     names = []
-    for entry in listing:
-        header = entry[0] if isinstance(entry, tuple) else entry
-        match = LIST_LINE.match(header)
-        if match is None:
-            raise SystemExit(f"unexpected LIST line: {entry!r}")
-        if isinstance(entry, tuple):
-            name = entry[1].decode("utf-8")
-        else:
-            name = match.group("name").decode("utf-8")
+    for entry in check(connection.list(), "LIST"):
+        flags, name = parse_list_entry(entry)
         names.append(name)
-        if b"\\Sent" in match.group("flags").split():
+        if b"\\Sent" in flags:
             return name
     raise SystemExit(f"no folder flagged \\Sent among {names}")
 
