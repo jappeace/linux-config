@@ -63,7 +63,7 @@ def quote_mailbox(name: str) -> str:
     return f'"{escaped}"'
 
 
-def parse_list_entry(entry) -> tuple[list, str]:
+def parse_list_entry(entry) -> tuple[list[bytes], str]:
     """Return the flags and mailbox name of one LIST response entry."""
     # imaplib returns a name sent as an IMAP literal as (header, name),
     # where the header ends in "{length}" instead of the name.
