@@ -8,8 +8,9 @@
 #
 # Decision: watch the Steam client rather than the session or a single game.
 # Films and work after 22:00 are fine, and an open Steam is one click away
-# from another round, so the nagging only stops once Steam has exited. A
-# Steam hidden in the tray still counts, which the messages spell out.
+# from another round, so the nagging only stops once Steam has exited. Closing
+# its window leaves Steam running, and waybar here has no tray to exit it
+# from, so the messages name the command that does: steam -shutdown.
 #
 # Decision: a round every five minutes after 22:00 instead of the ten Jappie
 # first named, because he then asked for this stage to be properly annoying.
@@ -50,7 +51,7 @@ let
       commands = ''
         pw-play ${alarmSound} &
         alarm=$!
-        notify-send --urgency=critical "It's ten o'clock" "Save the game, then Steam > Exit. Closing the window only hides it in the tray."
+        notify-send --urgency=critical "It's ten o'clock" "Save the game, then exit Steam. Closing the window leaves it running; steam -shutdown ends it."
         wait "$alarm"
       '';
     };
@@ -61,8 +62,8 @@ let
         "*-*-* 23,00..06:00/5"
       ];
       # The overlay layer is the only one sway draws above a fullscreen game.
-      # The message is kept short: swaynag cuts off what does not fit beside
-      # the button, and the narrowest screen here is 1360 wide.
+      # Message and button are kept short: swaynag cuts off what does not fit
+      # beside the button, and the tablet in portrait is about 900 wide.
       commands = ''
         pw-play ${alarmSound} &
         alarm=$!
@@ -71,8 +72,8 @@ let
           --layer overlay \
           --type error \
           --font "Georgia 24" \
-          --message "$(date +%H:%M) and Steam is still running. Save, Steam > Exit, bed." \
-          --dismiss-button "Aye, I'm going" || bar=$?
+          --message "$(date +%H:%M) and Steam still runs. Save, steam -shutdown, bed." \
+          --dismiss-button "Aye" || bar=$?
         # 124 is timeout removing a bar nobody clicked, the normal end of an
         # ignored round.
         if [ "$bar" -ne 0 ] && [ "$bar" -ne 124 ]; then
