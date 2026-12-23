@@ -30,6 +30,7 @@ boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
     ./nix/email.nix
     ./nix/services.nix
     ./nix/sway.nix
+    ./nix/steam-bedtime-reminder.nix
     ./nix/touchpad.nix
   ];
 
