@@ -13,6 +13,7 @@
     ./nix/sent-mail-archive.nix
     ./nix/services.nix
     ./nix/sway.nix
+    ./nix/steam-bedtime-reminder.nix
     /etc/nixos/cachix.nix
   ];
 
